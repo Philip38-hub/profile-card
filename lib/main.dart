@@ -109,7 +109,7 @@ class _MyHomePageState extends State<MyHomePage> {
               firstName: 'Philip',
               lastName: 'Ochieng',
               age: 27,
-              phoneNumber: '',
+              phoneNumber: '+254700000000',
               email: 'oumaphilip01@gmail.com',
               photoUrl: 'assets/images/philip.JPG',
             ),
@@ -149,73 +149,103 @@ class BizzCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: Colors.blueAccent,
-      child: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Profile picture with circular shape using BoxDecoration
-            Container(
-              width: 120,
-              height: 120,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                image: DecorationImage(
-                  image: AssetImage(photoUrl), // For local images
-                  // image: NetworkImage(photoUrl), // For network images
-                  fit: BoxFit.cover,
+    return Container(
+      width: 400,
+      child: Card(
+        color: Colors.blueAccent,
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Profile picture with circular shape using BoxDecoration
+              Container(
+                width: 120,
+                height: 120,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  image: DecorationImage(
+                    image: AssetImage(photoUrl), // For local images
+                    // image: NetworkImage(photoUrl), // For network images
+                    fit: BoxFit.cover,
+                  ),
+                  border: Border.all(
+                    color: Colors.white,
+                    width: 3,
+                  ),
                 ),
-                border: Border.all(
-                  color: Colors.white,
-                  width: 3,
-                ),
               ),
-            ),
-            const SizedBox(height: 16),
-            
-            // First Name and Last Name in bold with font size 30
-            Text(
-              '$firstName $lastName',
-              style: const TextStyle(
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+              const SizedBox(height: 16),
+              
+              // First Name and Last Name with user icon
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.person, color: Colors.white, size: 30),
+                  const SizedBox(width: 8),
+                  Text(
+                    '$firstName $lastName',
+                    style: const TextStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
               ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 12),
-            
-            // Age with font size 20
-            Text(
-              'Age: $age',
-              style: const TextStyle(
-                fontSize: 20,
-                color: Colors.white,
+              const SizedBox(height: 12),
+              
+              // Age with calendar icon
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.cake, color: Colors.white, size: 20),
+                  const SizedBox(width: 8),
+                  Text(
+                    'Age: $age',
+                    style: const TextStyle(
+                      fontSize: 20,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
               ),
-            ),
-            const SizedBox(height: 8),
-            
-            // Email with font size 20
-            Text(
-              email,
-              style: const TextStyle(
-                fontSize: 20,
-                color: Colors.white,
+              const SizedBox(height: 8),
+              
+              // Email with email icon
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.email, color: Colors.white, size: 20),
+                  const SizedBox(width: 8),
+                  Text(
+                    email,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
               ),
-            ),
-            const SizedBox(height: 8),
-            
-            // Phone number with font size 20
-            Text(
-              phoneNumber,
-              style: const TextStyle(
-                fontSize: 20,
-                color: Colors.white,
+              const SizedBox(height: 8),
+              
+              // Phone number with phone icon
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.phone, color: Colors.white, size: 20),
+                  const SizedBox(width: 8),
+                  Text(
+                    phoneNumber,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
