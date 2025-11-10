@@ -108,10 +108,10 @@ class _MyHomePageState extends State<MyHomePage> {
             BizzCard(
               firstName: 'Philip',
               lastName: 'Ochieng',
-              age: 29,
-              phoneNumber: '+254700000000',
-              email: 'philip@gmail.com',
-              photoUrl: 'assets/images/philip.jpg',
+              age: 27,
+              phoneNumber: '',
+              email: 'oumaphilip01@gmail.com',
+              photoUrl: 'assets/images/philip.JPG',
             ),
             // Text(
             //   '$_counter',
